@@ -62,6 +62,9 @@
       args:
         chdir: '{{ git_build_src_dir }}'
       changed_when: false
+      environment:
+        # Arch keeps pod2man and friends outside the default PATH
+        PATH: '{{ ansible_env.PATH }}:/usr/bin/core_perl'
       ansible.builtin.shell: |-
         autoconf \
         && {{ git_build_src_dir }}/configure --prefix={{ git_build_parent_dir }} \
