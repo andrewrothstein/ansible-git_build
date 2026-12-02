@@ -5,3 +5,5 @@ git_build_os_pkgs:
   - tcl
   - asciidoc
   - xmlto
+  - cargo
+  - linux-headers
