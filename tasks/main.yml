@@ -26,6 +26,7 @@
   ansible.builtin.package:
     name: '{{ git_build_os_pkgs | default([]) }}'
     state: present
+    update_cache: true
 - name: Check for existence of {{ git_build_target_bin }}...
   ansible.builtin.stat:
     path: '{{ git_build_target_bin }}'
